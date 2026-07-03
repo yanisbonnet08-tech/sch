@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>DOSSIER n°2604</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;700&family=DM+Mono&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0a0a;--gold:#FFD166;--red:#c1121f;--text:#f0ede8;--muted:#666;--green:#06D6A0}
+html{background:var(--bg)}
+body{font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.5}
+
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--red));width:0;z-index:9995;transition:width .5s ease}
+
+.scene{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;position:relative;animation:sceneIn .6s ease}
+.scene.on{display:flex}
+@keyframes sceneIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.mono{font-family:'DM Mono',monospace;letter-spacing:3px;text-transform:uppercase}
+.type-title{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;line-height:.9}
+.hand{font-family:'Caveat',cursive}
+
+.btn{padding:.85rem 2.2rem;background:var(--gold);color:#000;border:none;border-radius:40px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.4px;transition:transform .18s,box-shadow .2s;margin-top:1.5rem}
+.btn:active{transform:scale(.95)}
+.btn:hover{box-shadow:0 0 30px rgba(255,209,102,.4)}
+.btn-ghost{background:transparent;border:1.5px solid #333;color:var(--muted)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+
+.answer-input{width:100%;max-width:340px;padding:.9rem 1.2rem;background:#111;border:1.5px solid #2a2a2a;border-radius:12px;color:#fff;font-size:16px;font-family:'Space Grotesk',sans-serif;text-align:center;letter-spacing:1px;margin-top:1rem;outline:none;transition:border-color .2s}
+.answer-input:focus{border-color:var(--gold)}
+.answer-input.wrong{border-color:var(--red);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.enig-num{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:5px;color:var(--gold);margin-bottom:1.5rem;text-transform:uppercase}
+.enig-riddle{font-family:'Caveat',cursive;font-size:clamp(24px,6vw,34px);line-height:1.4;color:#f0ede8;max-width:520px;margin-bottom:.5rem}
+.enig-riddle .line{display:block;margin:.4rem 0;opacity:0;animation:fadeUp .6s forwards}
+@keyframes fadeUp{to{opacity:1}}
+.hint-box{margin-top:1.25rem;max-width:400px}
+.hint-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);background:none;border:1px dashed #333;border-radius:20px;padding:.4rem 1rem;cursor:pointer;text-transform:uppercase;transition:all .2s}
+.hint-btn:hover{color:var(--gold);border-color:var(--gold)}
+.hint-text{font-size:13px;color:#888;margin-top:.75rem;font-style:italic;line-height:1.6;min-height:1.2em}
+.validate-flash{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,12vw,90px);color:var(--gold);letter-spacing:3px}
+
+/* ═══ INTRO ═══ */
+#s-intro1 .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,18vw,140px);color:var(--gold);letter-spacing:4px;min-height:1em}
+.intro-line{font-family:'DM Mono',monospace;font-size:clamp(13px,3.5vw,17px);letter-spacing:4px;color:#888;text-transform:uppercase;margin:.6rem 0;min-height:1.3em}
+
+.dossier{background:#d4c9a8;color:#1a1a1a;width:min(360px,88vw);padding:2rem 1.5rem;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.7);transform:rotate(-1.5deg);position:relative;font-family:'Special Elite',monospace}
+.dossier-stamp{position:absolute;top:20px;right:-10px;background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;padding:.3rem 1.2rem;transform:rotate(8deg);border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0}
+.dossier-stamp.on{animation:stampIn .5s cubic-bezier(.34,1.8,.64,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:rotate(8deg) scale(3)}100%{opacity:1;transform:rotate(8deg) scale(1)}}
+.dossier-label{font-size:11px;letter-spacing:2px;color:#555;border-bottom:1px solid #999;padding-bottom:.5rem;margin-bottom:1rem}
+.dossier-title{font-size:20px;font-weight:bold;margin-bottom:.5rem;line-height:1.3}
+.dossier-body{font-size:13px;line-height:1.7;color:#333}
+
+.kit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;max-width:400px;margin:2rem auto 0}
+.kit-item{background:#111;border:1px solid #222;border-radius:12px;padding:1.1rem .5rem;opacity:0;transform:translateY(-30px)}
+.kit-item.drop{animation:kitDrop .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes kitDrop{to{opacity:1;transform:translateY(0)}}
+.kit-emoji{font-size:2rem;display:block;margin-bottom:.4rem}
+.kit-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#888;text-transform:uppercase}
+
+/* ═══ ROULETTE ═══ */
+.wheel-wrap{position:relative;width:min(320px,80vw);height:min(320px,80vw);margin:1.5rem auto}
+.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);border:6px solid var(--gold);box-shadow:0 0 40px rgba(255,209,102,.2)}
+.wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--red);z-index:10;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.spin-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:50%;background:var(--gold);color:#000;border:4px solid #fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;cursor:pointer;z-index:11;animation:spinPulse 1.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,209,102,.6)}
+@keyframes spinPulse{0%{box-shadow:0 0 0 0 rgba(255,209,102,.6);transform:translate(-50%,-50%) scale(1)}70%{box-shadow:0 0 0 22px rgba(255,209,102,0);transform:translate(-50%,-50%) scale(1.06)}100%{box-shadow:0 0 0 0 rgba(255,209,102,0);transform:translate(-50%,-50%) scale(1)}}
+.spin-hint{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:1rem;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.spin-count{font-family:'DM Mono',monospace;font-size:11px;color:#666;margin-top:.5rem}
+.spin-result{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,6vw,32px);color:#fff;margin-top:1rem;min-height:1.2em;letter-spacing:1px}
+.spin-glitch{animation:glitchOut .4s ease}
+@keyframes glitchOut{0%{opacity:1}20%{transform:skew(-5deg);color:#EF476F}40%{opacity:.3;transform:skew(5deg)}100%{opacity:0}}
+
+/* ═══ FORMAT ═══ */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:1.5rem auto 0;width:100%}
+.choice-card{background:#111;border:1.5px solid #2a2a2a;border-radius:14px;padding:1.4rem 1rem;cursor:pointer;transition:all .2s;font-size:15px;font-weight:500}
+.choice-card:hover{border-color:var(--gold);background:#161206}
+.choice-card:active{transform:scale(.96)}
+.choice-emoji{font-size:2rem;display:block;margin-bottom:.5rem}
+.fail-msg{font-family:'Caveat',cursive;font-size:clamp(22px,5.5vw,30px);color:var(--red);max-width:400px;line-height:1.4;margin:1rem 0}
+.fail-count{font-family:'DM Mono',monospace;font-size:11px;color:#555;margin-top:1rem}
+
+/* ═══ BLACK JACK ═══ */
+.bj-table{background:radial-gradient(ellipse at center,#0d4d3a 0%,#062a1f 100%);border:6px solid #4a2c1a;border-radius:20px;padding:1.5rem 1rem;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.bj-row{margin:1rem 0}
+.bj-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:#a8d4c3;text-transform:uppercase;margin-bottom:.6rem}
+.bj-cards{display:flex;gap:8px;justify-content:center;min-height:80px;flex-wrap:wrap}
+.card{width:52px;height:76px;background:#fff;color:#000;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;box-shadow:0 3px 8px rgba(0,0,0,.5);animation:cardDeal .35s ease}
+.card.red{color:#c1121f}
+.card-hidden{background:linear-gradient(135deg,#c1121f,#8a0d16);color:#fff;font-size:24px;align-items:center;justify-content:center;display:flex}
+@keyframes cardDeal{from{transform:translateY(-30px) rotate(-10deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
+.card-val{font-size:14px}
+.card-suit{font-size:20px;align-self:center}
+.bj-score{font-family:'DM Mono',monospace;color:#FFD166;font-size:13px;margin-top:.4rem}
+.bj-actions{display:flex;gap:10px;justify-content:center;margin-top:1rem}
+.bj-btn{padding:.6rem 1.4rem;background:#FFD166;color:#000;border:none;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:1px}
+.bj-btn:disabled{opacity:.4;cursor:not-allowed}
+.bj-msg{margin-top:1rem;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;min-height:1.2em;color:#FFD166}
+.bj-token{background:linear-gradient(135deg,#FFD166,#e8b93a);width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:1rem auto;box-shadow:0 0 30px rgba(255,209,102,.5);animation:tokenPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tokenPop{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+
+/* ═══ CARTE ENQUETEUR ═══ */
+.corkboard{position:relative;width:100%;max-width:520px;height:460px;margin:1rem auto;background:linear-gradient(135deg,#3d2f1f,#4a3826);border-radius:12px;border:8px solid #2a1f14;box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 10px 40px rgba(0,0,0,.6);overflow:hidden}
+.clue-note{position:absolute;background:#f5f0dc;color:#2a2a2a;padding:.55rem .5rem;font-family:'Special Elite',monospace;font-size:10.5px;width:82px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s;border-radius:2px;line-height:1.25}
+.clue-note:active{transform:scale(.94)}
+.clue-note.selected{outline:3px solid var(--gold);z-index:5}
+.clue-note.linked{outline:3px solid var(--green)}
+.clue-pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:var(--red);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.target-note{position:absolute;background:#111;color:#fff;font-weight:bold;padding:.7rem;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;width:105px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.5);border:2px solid var(--gold);border-radius:6px;cursor:pointer}
+.target-note.wrong{border-color:var(--red);animation:shake .4s}
+.target-note.correct{background:var(--green);color:#000;border-color:var(--green)}
+.carte-instr{font-size:12px;color:#888;font-style:italic;margin:.5rem 0;max-width:440px}
+svg.link-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.carte-status{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:#888;margin-top:.5rem}
+
+/* ═══ COVER MATCH ═══ */
+.cover-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:480px;margin:1rem auto;width:100%;position:relative}
+.cover-col{display:flex;flex-direction:column;gap:10px}
+.cover-item{padding:.75rem;background:#111;border:1.5px solid #2a2a2a;border-radius:10px;font-size:13px;text-align:center;cursor:pointer;transition:all .2s;position:relative;min-height:56px;display:flex;align-items:center;justify-content:center;line-height:1.3}
+.cover-item.cover-img{background:linear-gradient(135deg,#1a1a1a,#0d0d0d);min-height:70px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--gold)}
+.cover-item.selected{border-color:var(--gold);background:#161206}
+.cover-item.linked{border-color:var(--green);opacity:.7}
+.cover-item.orphan{border-style:dashed;border-color:#333;opacity:.6}
+.cover-svg{position:absolute;inset:0;pointer-events:none;z-index:3}
+
+/* ═══ LABYRINTH ═══ */
+.laby-wrap{width:min(340px,90vw);margin:1rem auto}
+#labyCanvas{width:100%;height:auto;background:#0d0d0d;border:2px solid #222;border-radius:8px;display:block;touch-action:none}
+.laby-ctrl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:200px;margin:1rem auto 0}
+.laby-ctrl button{aspect-ratio:1;background:#1a1a1a;border:1px solid #333;color:var(--gold);border-radius:10px;font-size:1.4rem;cursor:pointer}
+.laby-ctrl button:active{background:#252525}
+.laby-inv{display:flex;gap:12px;justify-content:center;margin-top:.75rem;font-size:1.5rem}
+.laby-inv span{opacity:.2;transition:opacity .3s;filter:grayscale(1)}
+.laby-inv span.got{opacity:1;filter:none;animation:invPop .35s}
+@keyframes invPop{0%{transform:scale(2)}100%{transform:scale(1)}}
+
+/* ═══ MEMORY ═══ */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:1rem auto}
+.mem-card{aspect-ratio:3/4;background:linear-gradient(135deg,#1a1a1a,#0d0d0d);border:1.5px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;transition:transform .3s,background .2s;perspective:600px}
+.mem-card.flipped{background:linear-gradient(135deg,#FFD166,#e8b93a);color:#000}
+.mem-card.matched{background:linear-gradient(135deg,#06D6A0,#04a17a);opacity:.7;cursor:default}
+.mem-hidden{color:transparent}
+
+/* ═══ SCENE CRIME ═══ */
+.crime-scene{position:relative;width:min(420px,92vw);aspect-ratio:4/3;background:#000;border-radius:12px;overflow:hidden;margin:1rem auto;border:2px solid #222;cursor:none;touch-action:none}
+.crime-svg{width:100%;height:100%;display:block}
+.crime-mask{position:absolute;inset:0;background:#000;pointer-events:none;-webkit-mask-image:radial-gradient(circle 60px at var(--x,-100px) var(--y,-100px),transparent 0%,transparent 55%,#000 100%);mask-image:radial-gradient(circle 60px at var(--x,-100px) var(--y,-100px),transparent 0%,transparent 55%,#000 100%)}
+.crime-obj{position:absolute;cursor:pointer;transition:transform .2s;z-index:5}
+.crime-obj.found{filter:drop-shadow(0 0 10px var(--gold))}
+.crime-status{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:.5rem}
+.crime-found-list{display:flex;gap:1rem;justify-content:center;margin-top:.5rem;font-size:1.3rem}
+.crime-found-list span{opacity:.2;filter:grayscale(1)}
+.crime-found-list span.on{opacity:1;filter:none}
+
+/* ═══ CAR / CAL / STADE / RADIO ═══ */
+#transition-layer{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;overflow:hidden;background:#000}
+#transition-layer.on{display:flex}
+.road{position:absolute;inset:0;background:linear-gradient(180deg,#0a0a1a 0%,#1a1a2e 55%,#16213e 100%);overflow:hidden}
+.road-lines{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:8px;height:100%}
+.road-dash{position:absolute;left:0;width:8px;height:50px;background:var(--gold);opacity:.6;animation:roadMove .3s linear infinite}
+.car{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);text-align:center;z-index:5;animation:carApproach 2.2s ease-in forwards}
+@keyframes carApproach{0%{transform:translateX(-50%) scale(.2);bottom:55%}100%{transform:translateX(-50%) scale(1.3);bottom:8%}}
+.car-emoji{font-size:4rem;line-height:1}
+.plate{background:#fff;color:#000;font-family:'DM Mono',monospace;font-weight:bold;font-size:15px;padding:.2rem .6rem;border-radius:4px;border:2px solid #333;letter-spacing:2px;margin-top:-6px;display:inline-block;box-shadow:0 0 10px rgba(255,255,255,.4)}
+.a7-sign{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0055a4;color:#fff;font-family:'Bebas Neue',sans-serif;padding:.6rem 1.5rem;border-radius:8px;border:3px solid #fff;font-size:30px;letter-spacing:2px;z-index:6;animation:signPass 2.2s ease-in forwards;opacity:0}
+@keyframes signPass{0%{opacity:0;transform:translateX(-50%) scale(.5)}40%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(2.5) translateY(80px)}}
+@keyframes roadMove{to{transform:translateY(60px)}}
+.cal-page{background:#fff;color:#000;width:min(240px,70vw);border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.cal-top{background:var(--red);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;padding:.5rem}
+.cal-month{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,15vw,90px);color:#1a1a1a;padding:1.5rem 0;letter-spacing:2px}
+.cal-flip{animation:calFlip .18s linear}
+@keyframes calFlip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.stade-svg{width:min(400px,85vw)}
+
+/* ═══ CIBLE ═══ */
+.heist-arena{width:min(360px,92vw);height:320px;background:#0d0d0d;border:2px solid #222;border-radius:12px;margin:1rem auto;position:relative;overflow:hidden}
+.heist-target{position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,var(--red) 30%,#fff 30%,#fff 45%,var(--red) 45%,var(--red) 60%,#fff 60%);cursor:pointer;transition:transform .1s}
+.heist-target.hit{animation:hitFlash .3s;pointer-events:none}
+@keyframes hitFlash{0%{transform:scale(1)}50%{transform:scale(1.5);background:var(--green)}100%{transform:scale(0);opacity:0}}
+.heist-hud{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:2px;max-width:360px;margin:.5rem auto}
+
+/* ═══ RADIO ═══ */
+.radio-body{width:min(340px,90vw);background:linear-gradient(180deg,#2a1a10,#1a0f08);border-radius:14px;border:3px solid #5a3f28;padding:1.5rem;margin:1rem auto;box-shadow:0 15px 40px rgba(0,0,0,.6)}
+.radio-screen{background:#0a1f0d;border:2px solid #333;border-radius:6px;padding:.75rem;font-family:'DM Mono',monospace;color:#4aff7a;letter-spacing:2px;text-align:center;margin-bottom:1rem;min-height:2.5em;font-size:14px}
+.radio-freq{font-size:22px;text-shadow:0 0 10px #4aff7a}
+.radio-signal{font-size:10px;opacity:.7;margin-top:.3rem}
+.radio-slider{width:100%;-webkit-appearance:none;height:8px;background:#333;border-radius:4px;outline:none}
+.radio-slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;background:var(--gold);border-radius:50%;cursor:pointer;box-shadow:0 0 10px rgba(255,209,102,.5)}
+.radio-slider::-moz-range-thumb{width:24px;height:24px;background:var(--gold);border-radius:50%;cursor:pointer;border:none}
+.radio-msg{margin-top:1rem;font-family:'Special Elite',monospace;font-size:14px;color:#fff;min-height:2em;line-height:1.5;text-align:center}
+
+/* ═══ PAROLES ═══ */
+.lyric-line{font-family:'Caveat',cursive;font-size:clamp(24px,6vw,36px);color:#fff;line-height:1.5;margin:1rem 0;max-width:480px}
+.lyric-blank{display:inline-block;min-width:100px;border-bottom:2px solid var(--gold);color:var(--gold)}
+
+/* ═══ INTERROGATOIRE ═══ */
+.interro-card{background:#111;border-left:4px solid var(--red);padding:1.25rem;max-width:400px;margin:1rem auto;text-align:left;border-radius:0 8px 8px 0}
+.interro-from{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--red);margin-bottom:.5rem;text-transform:uppercase}
+.interro-msg{font-family:'Special Elite',monospace;font-size:13px;line-height:1.7;color:#ccc}
+.interro-play{display:inline-flex;align-items:center;gap:.5rem;background:#1a1a1a;border:1px solid #333;padding:.5rem 1rem;border-radius:20px;cursor:pointer;margin:1rem auto;font-size:12px;letter-spacing:1px}
+.interro-play.playing{border-color:var(--red);color:var(--red)}
+.wave{display:inline-flex;gap:2px;align-items:center;height:16px}
+.wave span{width:2px;background:currentColor;border-radius:1px;animation:waveA 1s infinite}
+.wave span:nth-child(1){animation-delay:0s}
+.wave span:nth-child(2){animation-delay:.1s}
+.wave span:nth-child(3){animation-delay:.2s}
+.wave span:nth-child(4){animation-delay:.3s}
+.wave span:nth-child(5){animation-delay:.4s}
+@keyframes waveA{0%,100%{height:4px}50%{height:16px}}
+.wave.silent span{animation:none;height:2px}
+
+/* ═══ EMPREINTES ═══ */
+.fp-target{background:#111;border:1.5px solid var(--red);border-radius:12px;padding:1rem;max-width:220px;margin:1rem auto}
+.fp-target-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:.5rem}
+.fp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:1rem auto}
+.fp-item{aspect-ratio:1;background:#0d0d0d;border:1.5px solid #2a2a2a;border-radius:8px;padding:8px;cursor:pointer;transition:all .2s;position:relative}
+.fp-item:hover{border-color:var(--gold)}
+.fp-item.wrong{border-color:var(--red);animation:shake .4s}
+.fp-item.correct{border-color:var(--green);background:#0a1a15}
+.fp-num{position:absolute;top:4px;left:6px;font-family:'DM Mono',monospace;font-size:9px;color:#555}
+
+/* ═══ MORSE ═══ */
+.morse-box{font-family:'DM Mono',monospace;font-size:clamp(18px,5vw,26px);color:var(--gold);letter-spacing:2px;background:#111;border:1px solid #222;border-radius:12px;padding:1.25rem;max-width:400px;line-height:2}
+.morse-legend{font-size:11px;color:#555;margin-top:.75rem;font-family:'DM Mono',monospace;max-width:360px;line-height:1.6}
+
+/* ═══ COFFRE ═══ */
+.safe{width:min(280px,80vw);background:linear-gradient(145deg,#3a3a3a,#1a1a1a);border:6px solid #555;border-radius:14px;padding:1.5rem;margin:1rem auto;position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,.6),0 15px 40px rgba(0,0,0,.7)}
+.safe-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:#777;text-transform:uppercase;margin-bottom:1rem}
+.safe-dials{display:flex;gap:8px;justify-content:center;margin:1rem 0}
+.safe-dial{background:#0a0a0a;border:2px solid #FFD166;border-radius:8px;width:52px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Mono',monospace;position:relative}
+.safe-dial-val{font-size:28px;color:var(--gold);font-weight:bold;line-height:1}
+.safe-dial-btns{display:flex;flex-direction:column;gap:2px;position:absolute;right:-16px;top:50%;transform:translateY(-50%)}
+.safe-dial-btns button{width:14px;height:14px;background:#444;border:none;color:#fff;font-size:10px;cursor:pointer;padding:0;border-radius:2px}
+.safe-open-btn{background:var(--red);color:#fff;border:none;padding:.6rem 1.5rem;border-radius:20px;cursor:pointer;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:1px;margin-top:.5rem}
+.safe-status{font-size:12px;color:#888;margin-top:.75rem;font-style:italic}
+.safe-content{margin-top:1.5rem;font-size:5rem;animation:tokenPop .5s cubic-bezier(.34,1.56,.64,1);display:none}
+
+/* ═══ CLUEDO ═══ */
+.cluedo-clue{background:#111;border-left:3px solid var(--gold);padding:.85rem 1rem;margin:.6rem auto;max-width:400px;text-align:left;font-family:'Special Elite',monospace;font-size:13px;line-height:1.6;color:#ccc}
+.cluedo-clue-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);margin-bottom:.3rem}
+.cluedo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:1.5rem auto 0}
+.cluedo-suspect{background:#111;border:1.5px solid #2a2a2a;border-radius:10px;padding:1rem;cursor:pointer;transition:all .2s}
+.cluedo-suspect:hover{border-color:var(--gold)}
+.cluedo-suspect.wrong{border-color:var(--red);animation:shake .4s}
+.cluedo-suspect-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px}
+.cluedo-suspect-desc{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#666;margin-top:.3rem}
+
+/* ═══ BLIND TEST ═══ */
+.spotify-embed{width:100%;max-width:380px;margin:1rem auto;border-radius:12px;overflow:hidden;min-height:80px}
+.spotify-embed iframe{border-radius:12px}
+.qcm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:1rem auto 0;width:100%}
+.qcm-btn{background:#111;border:1.5px solid #2a2a2a;border-radius:12px;padding:.9rem;cursor:pointer;font-size:14px;font-weight:500;transition:all .18s;color:#f0ede8}
+.qcm-btn:hover{border-color:var(--gold)}
+.qcm-btn.correct{background:var(--green);border-color:var(--green);color:#000}
+.qcm-btn.wrong{background:var(--red);border-color:var(--red);opacity:.6}
+.bt-track-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+
+/* ═══ PUZZLE ═══ */
+.puzzle-wrap{position:relative;width:min(360px,86vw);margin:1.5rem auto}
+.puzzle-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;aspect-ratio:3/4}
+.puz-tile{position:relative;overflow:hidden;border-radius:4px;background:#111;cursor:pointer;border:1px solid #222}
+.puz-tile .frag{position:absolute;inset:0;background-size:300% 400%;opacity:0;transition:opacity .6s}
+.puz-tile.open .frag{opacity:1}
+.puz-tile.open{cursor:default}
+.puz-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:#0d0d0d;transition:opacity .4s}
+.puz-tile.open .puz-lock{opacity:0}
+.puz-progress{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:1rem}
+#puz-modal{position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:2rem;backdrop-filter:blur(6px)}
+#puz-modal.on{display:flex}
+.puz-q-card{background:#111;border:1.5px solid #2a2a2a;border-radius:16px;padding:2rem 1.5rem;max-width:420px;width:100%;text-align:center}
+.puz-q-text{font-size:17px;font-weight:500;margin-bottom:1.25rem;line-height:1.4}
+
+/* ═══ REVEAL ═══ */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9500;display:none}
+.reveal-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,13vw,120px);line-height:.9;letter-spacing:3px}
+.reveal-big .g{color:var(--gold)}
+.reveal-big .r{color:var(--red)}
+.ticket{background:linear-gradient(135deg,#141414,#1e1e1e);border:1px solid #333;border-radius:16px;max-width:420px;width:100%;margin:1.5rem auto 0;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ticket-top{background:linear-gradient(135deg,var(--red),#8a0d16);padding:1.5rem;text-align:left}
+.ticket-artist{font-family:'Bebas Neue',sans-serif;font-size:44px;color:#fff;letter-spacing:2px;line-height:.9}
+.ticket-tour{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.7);text-transform:uppercase;margin-top:.3rem}
+.ticket-body{padding:1.5rem;text-align:left}
+.ticket-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px dashed #333;font-size:14px}
+.ticket-row:last-child{border-bottom:none}
+.ticket-k{color:#666;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.ticket-v{color:#fff;font-weight:500;text-align:right}
+.ticket-status{color:var(--green)!important;font-weight:700}
+.barcode{height:44px;margin-top:1rem;background:repeating-linear-gradient(90deg,#fff 0,#fff 2px,transparent 2px,transparent 4px,#fff 4px,#fff 7px,transparent 7px,transparent 9px);border-radius:4px;opacity:.85}
+.sig-final{font-family:'Caveat',cursive;font-size:clamp(26px,6vw,38px);color:var(--gold);margin-top:2rem;line-height:1.4}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<canvas id="confetti"></canvas>
+
+<!-- ═══ SCENES ═══ -->
+
+<!-- 1. INTRO -->
+<section class="scene on" id="s-intro1">
+  <div class="intro-line" id="i1a"></div>
+  <div class="big type-title" id="i1big"></div>
+  <div class="intro-line" id="i1b"></div>
+  <div class="intro-line" id="i1c" style="color:#555;font-size:12px"></div>
+  <button class="btn" id="i1btn" style="display:none" onclick="goScene('s-intro2')">J'accepte le défi</button>
+</section>
+
+<!-- 2. DOSSIER -->
+<section class="scene" id="s-intro2">
+  <div class="dossier">
+    <div class="dossier-stamp" id="stamp">CONFIDENTIEL</div>
+    <div class="dossier-label">MINISTÈRE DES SURPRISES · SECTION CADEAUX</div>
+    <div class="dossier-title">DOSSIER n°2604</div>
+    <div class="dossier-body">
+      Objet : Cadeau d'anniversaire.<br>
+      Cible : <b>Mathéo</b>.<br>
+      Niveau de secret : MAXIMUM.<br><br>
+      Ce dossier ne peut être ouvert que par l'intéressé lui-même. Toute tentative de triche sera... eh bien, notée.
+    </div>
+  </div>
+  <button class="btn" onclick="goScene('s-intro3')">Ouvrir le dossier 🔍</button>
+</section>
+
+<!-- 3. KIT -->
+<section class="scene" id="s-intro3">
+  <div class="mono" style="font-size:12px;color:#888;margin-bottom:.5rem">Avant tout, commençons par le principal</div>
+  <div class="type-title" style="font-size:clamp(34px,9vw,60px);color:var(--gold)">Ton kit d'enquêteur</div>
+  <div class="kit-grid" id="kitGrid">
+    <div class="kit-item"><span class="kit-emoji">🔍</span><span class="kit-name">Loupe</span></div>
+    <div class="kit-item"><span class="kit-emoji">📓</span><span class="kit-name">Carnet</span></div>
+    <div class="kit-item"><span class="kit-emoji">🗝️</span><span class="kit-name">Clés</span></div>
+    <div class="kit-item"><span class="kit-emoji">📎</span><span class="kit-name">Trombones</span></div>
+    <div class="kit-item"><span class="kit-emoji">🎩</span><span class="kit-name">Chapeau</span></div>
+    <div class="kit-item"><span class="kit-emoji">🖊️</span><span class="kit-name">Stylo</span></div>
+  </div>
+  <button class="btn" id="kitBtn" style="display:none" onclick="goScene('s-roulette')">Je suis prêt, Inspecteur</button>
+</section>
+
+<!-- 4. ROULETTE -->
+<section class="scene" id="s-roulette">
+  <div class="type-title" style="font-size:clamp(30px,8vw,52px);color:#fff">Choisis ton cadeau</div>
+  <div class="mono" style="font-size:11px;color:#888;margin-top:.5rem">Tourne au moins 3 fois pour valider</div>
+  <div class="wheel-wrap">
+    <div class="wheel-pointer"></div>
+    <div class="wheel" id="wheel"></div>
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">TOURNER</button>
+  </div>
+  <div class="spin-hint" id="spinHint">👆 clique pour tourner</div>
+  <div class="spin-result" id="spinResult"></div>
+  <div class="spin-count" id="spinCount"></div>
+  <button class="btn btn-ghost" id="spinDone" style="display:none" onclick="goScene('s-rugpull')">Valider mon cadeau</button>
+</section>
+
+<!-- 5. RUG PULL -->
+<section class="scene" id="s-rugpull">
+  <div class="intro-line" id="rp1" style="font-size:clamp(20px,6vw,32px);color:#fff;font-family:'Bebas Neue',sans-serif;letter-spacing:2px"></div>
+  <button class="btn" id="rpBtn" style="display:none" onclick="goScene('s-format1')">Découvrir la vérité</button>
+</section>
+
+<!-- 6. FORMAT -->
+<section class="scene" id="s-format1">
+  <div class="mono" style="font-size:11px;color:var(--gold);margin-bottom:1rem">Enquête · Le format</div>
+  <div class="type-title" style="font-size:clamp(26px,7vw,44px);color:#fff" id="fmtQ">Quel FORMAT prend ton cadeau ?</div>
+  <div class="choice-grid" id="fmtChoices"></div>
+  <div class="fail-msg" id="fmtFail"></div>
+  <div class="fail-count" id="fmtFailCount"></div>
+</section>
+
+<!-- 7. RECAP 1 -->
+<section class="scene" id="s-recap1">
+  <div style="font-size:2.5rem">📓</div>
+  <div class="type-title" style="font-size:clamp(26px,7vw,44px);color:var(--gold);margin-top:.5rem">Carnet d'enquête</div>
+  <div style="background:#111;border:1px solid #222;border-radius:14px;padding:1.5rem;max-width:340px;margin:1.5rem auto 0;text-align:left;font-size:15px;line-height:2.2">
+    ✅ Format : <b style="color:var(--gold)">CONCERT</b><br>
+    ❓ Artiste : <span style="color:#555">?</span><br>
+    ❓ Ville : <span style="color:#555">?</span><br>
+    ❓ Date : <span style="color:#555">?</span><br>
+    ❓ Lieu : <span style="color:#555">?</span>
+  </div>
+  <div class="mono" style="font-size:12px;color:#888;margin-top:1.5rem">Mais on t'envoie d'abord ailleurs…</div>
+  <button class="btn" onclick="goScene('s-blackjack')">Continuer l'enquête</button>
+</section>
+
+<!-- 8. BLACK JACK -->
+<section class="scene" id="s-blackjack">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Détour · Casino secret</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.4rem">Gagne une main de Black Jack</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">21 ou plus près sans dépasser</div>
+  <div class="bj-table" id="bjTable">
+    <div class="bj-row">
+      <div class="bj-label">🎩 Banque</div>
+      <div class="bj-cards" id="bjDealerCards"></div>
+      <div class="bj-score" id="bjDealerScore"></div>
+    </div>
+    <div class="bj-row">
+      <div class="bj-label">🕵️ Toi</div>
+      <div class="bj-cards" id="bjPlayerCards"></div>
+      <div class="bj-score" id="bjPlayerScore"></div>
+    </div>
+    <div class="bj-actions">
+      <button class="bj-btn" id="bjHit" onclick="bjHit()">TIRER</button>
+      <button class="bj-btn" id="bjStand" onclick="bjStand()">RESTER</button>
+    </div>
+    <div class="bj-msg" id="bjMsg"></div>
+  </div>
+  <button class="btn" id="bjNext" style="display:none" onclick="goScene('s-carte')">Continuer 🎤</button>
+</section>
+
+<!-- 9. CARTE ENQUETEUR -->
+<section class="scene" id="s-carte">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Le mur de l'enquêteur</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Trie les indices</div>
+  <div class="carte-instr">Sélectionne un indice, puis touche la BONNE cible. Les fausses pistes rejettent le fil.</div>
+  <div class="corkboard" id="corkboard">
+    <svg class="link-layer" id="linkLayer"></svg>
+  </div>
+  <div class="carte-status" id="carteStatus">0 / 5 fils reliés</div>
+</section>
+
+<!-- 10. ENIGME VILLE -->
+<section class="scene" id="s-ville">
+  <div class="enig-num">Indice 01 · La ville</div>
+  <div class="enig-riddle">
+    <span class="line" style="animation-delay:.1s">"Il vient du Sud…</span>
+    <span class="line" style="animation-delay:.9s">mais pas de là où tu penses."</span>
+    <span class="line" style="animation-delay:1.7s">Un port. Un club de foot mythique.</span>
+    <span class="line" style="animation-delay:2.5s">Un soleil qui tape, un accent qui traîne.</span>
+  </div>
+  <input class="answer-input" id="villeInput" placeholder="Ta réponse…" autocomplete="off">
+  <button class="btn" onclick="checkAnswer('ville')">Valider</button>
+  <div class="hint-box">
+    <button class="hint-btn" onclick="showHint('ville')">💡 Je bloque, un indice</button>
+    <div class="hint-text" id="ville-hint"></div>
+  </div>
+</section>
+
+<!-- 11. COVER MATCH -->
+<section class="scene" id="s-cover">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Analyse discographique</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Relie chaque cover à son artiste</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">Touche une cover, puis son artiste</div>
+  <div class="cover-wrap" id="coverWrap">
+    <div class="cover-col" id="covCol1"></div>
+    <div class="cover-col" id="covCol2"></div>
+    <svg class="cover-svg" id="covSvg"></svg>
+  </div>
+  <div class="carte-status" id="covStatus"></div>
+</section>
+
+<!-- 12. LABYRINTHE -->
+<section class="scene" id="s-labyrinth">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Traque · Le vieux quartier</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Récupère les 3 indices</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">Flèches ou boutons · sortie en bas à droite</div>
+  <div class="laby-wrap"><canvas id="labyCanvas" width="330" height="330"></canvas></div>
+  <div class="laby-inv">
+    <span id="lb-key">🔑</span>
+    <span id="lb-ticket">🎫</span>
+    <span id="lb-note">📝</span>
+  </div>
+  <div class="laby-ctrl">
+    <button></button><button onclick="labyMove(0,-1)">↑</button><button></button>
+    <button onclick="labyMove(-1,0)">←</button><button></button><button onclick="labyMove(1,0)">→</button>
+    <button></button><button onclick="labyMove(0,1)">↓</button><button></button>
+  </div>
+</section>
+
+<!-- 13. MEMORY -->
+<section class="scene" id="s-memory">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Le panthéon</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Retrouve les 8 paires</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">Un rappeur manque à l'appel…</div>
+  <div class="mem-grid" id="memGrid"></div>
+  <div class="carte-status" id="memStatus"></div>
+</section>
+
+<!-- 14. SCENE CRIME -->
+<section class="scene" id="s-crime">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Scène de crime</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Utilise ta loupe</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">3 objets cachés à trouver</div>
+  <div class="crime-scene" id="crimeScene">
+    <svg class="crime-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2820"/><stop offset="1" stop-color="#1a0f08"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#wall)"/>
+      <rect x="0" y="200" width="400" height="100" fill="#2a1f14"/>
+      <!-- bureau -->
+      <rect x="40" y="150" width="180" height="80" fill="#4a3826" stroke="#2a1810"/>
+      <rect x="45" y="230" width="8" height="55" fill="#2a1810"/>
+      <rect x="210" y="230" width="8" height="55" fill="#2a1810"/>
+      <!-- lampe -->
+      <circle cx="130" cy="130" r="18" fill="#FFD166" opacity="0.6"/>
+      <rect x="126" y="130" width="8" height="20" fill="#333"/>
+      <!-- tableau -->
+      <rect x="250" y="60" width="120" height="80" fill="#0a0a0a" stroke="#4a3826" stroke-width="3"/>
+      <line x1="270" y1="90" x2="350" y2="90" stroke="#666" stroke-width="1"/>
+      <line x1="270" y1="105" x2="330" y2="105" stroke="#666" stroke-width="1"/>
+      <line x1="270" y1="120" x2="340" y2="120" stroke="#666" stroke-width="1"/>
+      <!-- porte -->
+      <rect x="310" y="150" width="70" height="140" fill="#2a1810"/>
+      <circle cx="370" cy="220" r="3" fill="#FFD166"/>
+    </svg>
+    <div class="crime-obj" id="obj-ticket" style="left:60px;top:170px;font-size:16px" onclick="crimeFind('ticket')">🎫</div>
+    <div class="crime-obj" id="obj-poster" style="left:265px;top:75px;font-size:14px;color:#FFD166;font-family:'Bebas Neue',sans-serif" onclick="crimeFind('poster')">24 A___</div>
+    <div class="crime-obj" id="obj-plate" style="left:150px;top:250px;font-size:14px;background:#fff;color:#000;padding:2px 6px;border-radius:3px;font-family:monospace" onclick="crimeFind('plate')">A7</div>
+    <div class="crime-mask" id="crimeMask"></div>
+  </div>
+  <div class="crime-status" id="crimeStatus">0 / 3 trouvés</div>
+  <div class="crime-found-list">
+    <span id="cf-ticket">🎫</span><span id="cf-poster">📄</span><span id="cf-plate">🔲</span>
+  </div>
+</section>
+
+<!-- 15. ENIGME CHIFFRE -->
+<section class="scene" id="s-chiffre">
+  <div class="enig-num">Indice 02 · Le chiffre</div>
+  <div class="enig-riddle">
+    <span class="line" style="animation-delay:.1s">"Une lettre. Un chiffre. C'est son ADN."</span>
+    <span class="line" style="animation-delay:.9s">C'est aussi une autoroute mythique…</span>
+    <span class="line" style="animation-delay:1.7s">celle qui file vers le Sud.</span>
+  </div>
+  <input class="answer-input" id="chiffreInput" placeholder="Ex : X0" autocomplete="off">
+  <button class="btn" onclick="checkAnswer('chiffre')">Valider</button>
+  <div class="hint-box">
+    <button class="hint-btn" onclick="showHint('chiffre')">💡 Je bloque, un indice</button>
+    <div class="hint-text" id="chiffre-hint"></div>
+  </div>
+</section>
+
+<!-- 16. HEIST -->
+<section class="scene" id="s-heist">
+  <div class="mono" style="font-size:11px;color:var(--red)">Le casse du siècle</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Touche la cible au bon moment</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">5 cibles à toucher</div>
+  <div class="heist-hud">
+    <span id="heistHits">0 / 5</span>
+    <span id="heistTimer">0s</span>
+  </div>
+  <div class="heist-arena" id="heistArena"></div>
+  <div class="carte-status" id="heistStatus"></div>
+</section>
+
+<!-- 17. RADIO -->
+<section class="scene" id="s-radio">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Interception radio</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Trouve la bonne fréquence</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">Une voix parle sur 98.4 FM</div>
+  <div class="radio-body">
+    <div class="radio-screen">
+      <div class="radio-freq" id="radioFreq">88.0 FM</div>
+      <div class="radio-signal" id="radioSignal">⚊ AUCUN SIGNAL</div>
+    </div>
+    <input type="range" class="radio-slider" id="radioSlider" min="880" max="1080" value="880" oninput="tuneRadio(this.value)">
+    <div class="radio-msg" id="radioMsg"></div>
+  </div>
+  <button class="btn" id="radioNext" style="display:none" onclick="goScene('s-paroles')">Continuer</button>
+</section>
+
+<!-- 18. PAROLES -->
+<section class="scene" id="s-paroles">
+  <div class="enig-num">Indice 03 · Les paroles</div>
+  <div class="type-title" style="font-size:clamp(20px,5.5vw,30px);color:#fff">Complète les paroles</div>
+  <div id="parolesContainer" style="width:100%;max-width:480px;margin-top:1rem"></div>
+</section>
+
+<!-- 19. INTERROGATOIRE -->
+<section class="scene" id="s-interro">
+  <div class="mono" style="font-size:11px;color:var(--red)">Interrogatoire</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Écoute l'informateur</div>
+  <div class="interro-card">
+    <div class="interro-from">🎙️ Source anonyme · captée 03h42</div>
+    <div class="interro-msg" id="interroMsg">Cliquer sur PLAY pour écouter…</div>
+  </div>
+  <div class="interro-play" id="interroPlay" onclick="playInterro()">
+    <span class="wave silent" id="interroWave"><span></span><span></span><span></span><span></span><span></span></span>
+    <span id="interroLabel">▶ ÉCOUTER</span>
+  </div>
+  <div id="interroQ" style="display:none">
+    <div class="mono" style="font-size:12px;color:var(--gold);margin:1rem 0">Quelle info l'informateur a-t-il donnée ?</div>
+    <div class="qcm-grid" id="interroChoices"></div>
+  </div>
+</section>
+
+<!-- 20. ENIGME MOIS -->
+<section class="scene" id="s-mois">
+  <div class="enig-num">Indice 04 · Le mois</div>
+  <div class="enig-riddle">
+    <span class="line" style="animation-delay:.1s">"Le mois où les cerisiers fleurissent."</span>
+    <span class="line" style="animation-delay:.9s">Entre Mars et Mai.</span>
+    <span class="line" style="animation-delay:1.7s">On y fait des blagues le 1er…</span>
+    <span class="line" style="animation-delay:2.5s">mais là, ce n'est pas une blague.</span>
+  </div>
+  <input class="answer-input" id="moisInput" placeholder="Ta réponse…" autocomplete="off">
+  <button class="btn" onclick="checkAnswer('mois')">Valider</button>
+  <div class="hint-box">
+    <button class="hint-btn" onclick="showHint('mois')">💡 Je bloque, un indice</button>
+    <div class="hint-text" id="mois-hint"></div>
+  </div>
+</section>
+
+<!-- 21. EMPREINTES -->
+<section class="scene" id="s-fingerprint">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Analyse forensique</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Identifie l'empreinte</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">Trouve celle qui correspond au modèle</div>
+  <div class="fp-target">
+    <div class="fp-target-label">📌 Empreinte modèle</div>
+    <div id="fpTargetSvg"></div>
+  </div>
+  <div class="fp-grid" id="fpGrid"></div>
+  <div class="carte-status" id="fpStatus"></div>
+</section>
+
+<!-- 22. MORSE -->
+<section class="scene" id="s-morse">
+  <div class="enig-num">Indice 05 · Message codé</div>
+  <div style="font-size:2rem">📻</div>
+  <div class="mono" style="font-size:12px;color:#888;margin:.75rem 0">Message capté en morse</div>
+  <div class="morse-box">..--- ----- ..--- --...</div>
+  <div class="morse-legend">Chaque groupe = un chiffre.<br>0=----- · 1=·---- · 2=··--- · 3=···-- · 4=····-<br>5=····· · 6=-···· · 7=--··· · 8=---·· · 9=----·</div>
+  <input class="answer-input" id="morseInput" placeholder="4 chiffres…" inputmode="numeric" autocomplete="off">
+  <button class="btn" onclick="checkAnswer('morse')">Décoder</button>
+  <div class="hint-box">
+    <button class="hint-btn" onclick="showHint('morse')">💡 Je bloque, un indice</button>
+    <div class="hint-text" id="morse-hint"></div>
+  </div>
+</section>
+
+<!-- 23. COFFRE -->
+<section class="scene" id="s-safe">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Le coffre-fort</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Compose le code</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">La date que tu viens de décoder…</div>
+  <div class="safe">
+    <div class="safe-title">◉ Sûr Modèle 2604</div>
+    <div class="safe-dials">
+      <div class="safe-dial"><div class="safe-dial-val" id="d0">0</div><div class="safe-dial-btns"><button onclick="dialUp(0)">▲</button><button onclick="dialDown(0)">▼</button></div></div>
+      <div class="safe-dial"><div class="safe-dial-val" id="d1">0</div><div class="safe-dial-btns"><button onclick="dialUp(1)">▲</button><button onclick="dialDown(1)">▼</button></div></div>
+      <div class="safe-dial"><div class="safe-dial-val" id="d2">0</div><div class="safe-dial-btns"><button onclick="dialUp(2)">▲</button><button onclick="dialDown(2)">▼</button></div></div>
+      <div class="safe-dial"><div class="safe-dial-val" id="d3">0</div><div class="safe-dial-btns"><button onclick="dialUp(3)">▲</button><button onclick="dialDown(3)">▼</button></div></div>
+    </div>
+    <button class="safe-open-btn" onclick="tryOpenSafe()">OUVRIR</button>
+    <div class="safe-status" id="safeStatus">Code à 4 chiffres</div>
+    <div class="safe-content" id="safeContent">🍾</div>
+  </div>
+  <button class="btn" id="safeNext" style="display:none" onclick="goScene('s-cluedo')">Continuer 🕵️</button>
+</section>
+
+<!-- 24. CLUEDO -->
+<section class="scene" id="s-cluedo">
+  <div class="mono" style="font-size:11px;color:var(--red)">Identification du suspect</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff;margin-top:.3rem">Qui est-il ?</div>
+  <div class="mono" style="font-size:10px;color:#666;margin-top:.3rem">4 indices logiques · un seul suspect</div>
+  <div id="cluedoClues" style="margin-top:1rem"></div>
+  <div class="cluedo-grid" id="cluedoSuspects"></div>
+  <div class="carte-status" id="cluedoStatus"></div>
+</section>
+
+<!-- 25. ENIGME SALLE -->
+<section class="scene" id="s-salle">
+  <div class="enig-num">Indice 06 · Le lieu</div>
+  <div class="enig-riddle">
+    <span class="line" style="animation-delay:.1s">"81 338 places sous un toit."</span>
+    <span class="line" style="animation-delay:.9s">Zidane y a soulevé une Coupe du Monde.</span>
+    <span class="line" style="animation-delay:1.7s">Le graal ultime pour tout artiste français.</span>
+    <span class="line" style="animation-delay:2.5s">Tu le connais forcément.</span>
+  </div>
+  <input class="answer-input" id="salleInput" placeholder="Ta réponse…" autocomplete="off">
+  <button class="btn" onclick="checkAnswer('salle')">Valider</button>
+  <div class="hint-box">
+    <button class="hint-btn" onclick="showHint('salle')">💡 Je bloque, un indice</button>
+    <div class="hint-text" id="salle-hint"></div>
+  </div>
+</section>
+
+<!-- 26. BLIND TEST -->
+<section class="scene" id="s-blindtest">
+  <div class="enig-num">Confirmation · SCH</div>
+  <div class="type-title" style="font-size:clamp(22px,6vw,32px);color:#fff">3 morceaux de SCH</div>
+  <div class="mono" style="font-size:10px;color:#666;margin:.3rem 0 1rem">Reconnais-tu chacun d'eux ?</div>
+  <div id="btContainer" style="width:100%;max-width:400px"></div>
+</section>
+
+<!-- 27. PUZZLE -->
+<section class="scene" id="s-puzzle">
+  <div class="mono" style="font-size:11px;color:var(--gold)">Puzzle final</div>
+  <div class="type-title" style="font-size:clamp(20px,5.5vw,30px);color:#fff;margin-top:.3rem">Débloque les 9 fragments</div>
+  <div class="puzzle-wrap"><div class="puzzle-grid" id="puzzleGrid"></div></div>
+  <div class="puz-progress" id="puzProgress">0 / 9 débloqués</div>
+</section>
+
+<div id="puz-modal">
+  <div class="puz-q-card">
+    <div class="mono" style="font-size:10px;color:var(--gold);margin-bottom:1rem" id="puzQNum"></div>
+    <div class="puz-q-text" id="puzQText"></div>
+    <div id="puzQChoices"></div>
+  </div>
+</div>
+
+<!-- 28. REVEAL -->
+<section class="scene" id="s-reveal">
+  <div id="revealPoster" style="width:min(320px,80vw);margin-bottom:1.5rem"></div>
+  <div class="reveal-big"><span class="g">TU VAS VOIR</span></div>
+  <div class="reveal-big" style="margin:.2rem 0"><span class="r">SCH</span></div>
+  <div class="reveal-big"><span class="g">AU STADE DE FRANCE</span></div>
+  <div class="type-title" style="font-size:clamp(20px,5vw,30px);color:#fff;margin-top:1rem">le 24 avril 2027</div>
+  <button class="btn" onclick="goScene('s-ticket')">Voir le billet 🎫</button>
+</section>
+
+<!-- 29. TICKET -->
+<section class="scene" id="s-ticket">
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="ticket-artist">SCH</div>
+      <div class="ticket-tour">Concert événement · Tournée 2027</div>
+    </div>
+    <div class="ticket-body">
+      <div class="ticket-row"><span class="ticket-k">Date</span><span class="ticket-v">Sam. 24 avril 2027 · 20h00</span></div>
+      <div class="ticket-row"><span class="ticket-k">Lieu</span><span class="ticket-v">Stade de France<br>Saint-Denis</span></div>
+      <div class="ticket-row"><span class="ticket-k">Places</span><span class="ticket-v">2 · Yanis + Mathéo</span></div>
+      <div class="ticket-row"><span class="ticket-k">Statut</span><span class="ticket-v ticket-status">✓ CONFIRMÉ</span></div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <button class="btn" onclick="goScene('s-final')">Un dernier mot…</button>
+</section>
+
+<!-- 30. FINAL -->
+<section class="scene" id="s-final">
+  <div style="font-size:3rem">🎂</div>
+  <div class="sig-final">
+    "On va être là ensemble.<br>Comme d'habitude."<br>
+    <span style="color:#666;font-size:.8em">— Yanis</span>
+  </div>
+  <div class="mono" style="font-size:11px;color:#555;margin-top:2rem">Joyeux anniversaire, mon gars.</div>
+  <div style="margin-top:1.5rem">
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/6murJEPwblfrbWNFYt4Lx8?utm_source=generator&theme=0" width="300" height="80" frameborder="0" allow="encrypted-media" loading="lazy"></iframe>
+  </div>
+</section>
+
+<div id="transition-layer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
